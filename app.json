@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Hábitos",
+    "slug": "habitos",
+    "version": "2.0.0",
+    "icon": "./public/icons/icon-512.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["web", "android", "ios"],
+    "web": { "bundler": "metro", "output": "single", "favicon": "./public/icons/icon-192.png" },
+    "android": { "package": "com.x86cmd.habitos" },
+    "ios": { "bundleIdentifier": "com.x86cmd.habitos", "supportsTablet": true },
+    "experiments": { "baseUrl": "/habitos" }
+  }
+}

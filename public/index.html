@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hábitos</title>
+    <meta name="description" content="Rastreador de hábitos mensal" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16191a" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; background: #fff; }
+      @media (prefers-color-scheme: dark) { body { background: #16191a; } }
+      #root { display: flex; flex-direction: column; min-height: 100vh; }
+      @page { size: A4 landscape; margin: 10mm; }
+      @media print {
+        :root { color-scheme: light; }
+        body { background: #fff; }
+        #root { min-height: 0; }
+        * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>O Hábitos precisa de JavaScript para funcionar.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
