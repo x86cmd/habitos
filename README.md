@@ -1,25 +1,53 @@
 # Hábitos
 
-Rastreador de hábitos mensal para celular e desktop, em português. É um app web instalável (PWA), sem dependências nem etapa de build.
+Rastreador de hábitos mensal para celular e desktop: https://x86cmd.github.io/habitos/
 
 - Crie, renomeie, reordene e exclua hábitos.
 - Toque no quadrado para alternar: feito, fiz o mínimo, não fiz.
 - No desktop aparece o mês inteiro; no celular, uma semana por vez.
 - Total por hábito e notas de cada mês.
-- Impressão em uma folha A4 paisagem.
+- Impressão em folha A4 paisagem.
+
+## Stack
+
+Expo 57, React 19, TypeScript e React Native Web. Testes com Jest e Testing Library.
 
 ## Rodar
 
+Requer Node 22.13 ou mais novo.
+
 ```bash
+npm install
 npm start
 ```
 
-Abra http://localhost:8080. Para os testes: `npm test`.
+## Antes de entregar
+
+```bash
+npm run typecheck && npm run format:check && npm run lint && npm run test:ci
+```
+
+O mesmo roda no GitHub Actions a cada PR. O push na `main` publica no GitHub Pages.
+
+## Estrutura
+
+```
+src/
+├── components/ui/               # peças genéricas (Button, Toast, ...)
+├── components/features/habits/  # peças do domínio (HabitGrid, HabitCell, ...)
+├── screens/                     # telas
+├── contexts/                    # estado global (hábitos, tema)
+├── hooks/
+├── services/                    # armazenamento, backup, impressão, service worker
+├── helpers/ e utils/            # funções puras
+├── styles/ e types/
+└── test/                        # apoio aos testes
+```
+
+Cada item tem a própria pasta, com `index.ts(x)` e `__tests__/`. Imports entre pastas usam alias (`@components/...`, `@utils/...`).
 
 ## Dados
 
-Tudo fica no navegador de cada aparelho; não há servidor nem sincronização. Para levar os dados a outro aparelho, use **Salvar backup** e **Abrir backup** (abrir substitui os dados que estiverem lá).
+Tudo fica no aparelho; não há servidor nem sincronização. Para levar os dados a outro aparelho, use **Salvar backup** e **Abrir backup** (abrir substitui os dados que estiverem lá).
 
-## Instalar
-
-O app precisa estar em um endereço HTTPS para ser instalado no celular e funcionar sem internet. Depois, no Chrome use **Instalar app**; no iPhone, no Safari, **Compartilhar → Adicionar à Tela de Início**.
+Imprimir e backup só existem na web, por enquanto.
