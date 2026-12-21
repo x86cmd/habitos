@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hábitos</title>
+<meta name="description" content="Rastreador de hábitos mensal">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191a" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <nav aria-label="Período">
+      <span id="range"></span>
+      <button id="prev" type="button">‹</button>
+      <button id="today" type="button">Hoje</button>
+      <button id="next" type="button">›</button>
+    </nav>
+  </header>
+
+  <section id="empty" hidden>
+    <h2>Que hábito você quer acompanhar?</h2>
+    <p>Escreva o seu abaixo ou toque numa sugestão.</p>
+    <div id="suggestions"></div>
+  </section>
+
+  <div id="grid"></div>
+
+  <form id="add">
+    <input id="new-name" maxlength="60" autocomplete="off" placeholder="Novo hábito" aria-label="Nome do novo hábito">
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <label class="notes">
+    <span>Notas do mês</span>
+    <textarea id="notes" rows="2"></textarea>
+  </label>
+
+  <footer>
+    <ul class="legend">
+      <li><span class="box" data-mark="1"></span>Feito</li>
+      <li><span class="box" data-mark="2"></span>Fiz o mínimo</li>
+      <li><span class="box" data-mark="0"></span>Não fiz</li>
+    </ul>
+    <div class="actions">
+      <button id="print" type="button">Imprimir</button>
+      <button id="export" type="button">Salvar backup</button>
+      <button id="import" type="button">Abrir backup</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </div>
+  </footer>
+</main>
+
+<dialog id="edit" aria-labelledby="edit-title">
+  <form method="dialog">
+    <h2 id="edit-title">Editar hábito</h2>
+    <input id="edit-name" maxlength="60" autocomplete="off" required aria-label="Nome do hábito">
+    <div class="row">
+      <button id="up" type="button">Subir</button>
+      <button id="down" type="button">Descer</button>
+      <button id="delete" type="button" class="danger">Excluir</button>
+    </div>
+    <div class="row end">
+      <button id="cancel" type="button">Cancelar</button>
+      <button type="submit" value="save" class="primary">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span></span><button type="button">Desfazer</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
