@@ -29,6 +29,8 @@ npm run typecheck && npm run format:check && npm run lint && npm run test:ci
 
 O mesmo roda no GitHub Actions a cada PR. O push na `main` publica no GitHub Pages.
 
+Padrões de código, commits, review e uso do quadro: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Estrutura
 
 ```
